@@ -46,13 +46,13 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 				localStorage.n = n;
 	            status = "Deciding reasonable exponent";
 	            n++;
-				while((N - 1n) % n == 0n && n != 1n) {
+				while(mod_pow(2n, n - 1n, n) != 1n && n != 1n) {
 					n++;
 				}
 	            step = 1;
-	    		number = (N - 1n) / n * n;
-	    		list = [(N - 1n) / n * n];
-	    		long = lb((N - 1n) / n * n);
+	    		number = (n > 1n) ? n : (N - 1n);
+	    		list = [number];
+	    		long = lb(number);
 	        }
 	        if([1, 4].includes(step)) {
 	            if(list[list.length - 1] == 0n) {
