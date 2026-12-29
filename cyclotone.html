@@ -44,6 +44,8 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 	    int1 = setInterval(function() {
 			if(stopped) {
 				clearInterval(int1, int2);
+				localStorage.clear();
+				document.getElementById('factorization').innerHTML += '<br/>Factorization stopped by user';
 			}
 	        if(step == 0) {
 				localStorage.num = num;
@@ -111,7 +113,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 	        }
 	    })
 	    int2 = setInterval(function() {
-	        document.getElementById("factorization").innerHTML = `<i>N</i> = ${parts.toString().replaceAll(",", " &times; ")}<hr/>Trial ${n} step ${step + 1}. ${status}<hr/><button onclick="stopped = true; document.getElementById('factorization').innerHTML += '<br/>Factorization stopped by user';">Stop</button>`;
+	        document.getElementById("factorization").innerHTML = `<i>N</i> = ${parts.toString().replaceAll(",", " &times; ")}<hr/>Trial ${n} step ${step + 1}. ${status}<hr/><button onclick="stopped = true;">Stop</button>`;
 	    }, 1000)
 	}
 	function unity(b, m) {
