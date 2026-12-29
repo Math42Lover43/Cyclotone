@@ -15,8 +15,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 <div id="factorization">
 </div>
 <script>
-	var int1;
-	var int2;
+	var stopped = true;
 	console.log("changed");
 	function lcm(a, b) {
 	    return a * b / gcd(a, b);
@@ -40,8 +39,12 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 	    var number;
 	    var mult;
 	    var old = new Date();
+		stopped = false;
 		localStorage.N = N;
 	    int1 = setInterval(function() {
+			if(stopped) {
+				clearInterval(int1, int2);
+			}
 	        if(step == 0) {
 				localStorage.num = num;
 				localStorage.step = step;
@@ -108,7 +111,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 	        }
 	    })
 	    int2 = setInterval(function() {
-	        document.getElementById("factorization").innerHTML = `<i>N</i> = ${parts.toString().replaceAll(",", " &times; ")}<hr/>Trial ${n} step ${step + 1}. ${status}<hr/><button onclick="clearInterval(int1, int2); localStorage.clear(); clearInterval(int1, int2); document.getElementById('factorization').innerHTML += '<br/>Factorization stopped by user';">Stop</button>`;
+	        document.getElementById("factorization").innerHTML = `<i>N</i> = ${parts.toString().replaceAll(",", " &times; ")}<hr/>Trial ${n} step ${step + 1}. ${status}<hr/><button onclick="stopped = true; document.getElementById('factorization').innerHTML += '<br/>Factorization stopped by user';">Stop</button>`;
 	    }, 1000)
 	}
 	function unity(b, m) {
