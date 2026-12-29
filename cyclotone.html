@@ -50,7 +50,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 					n++;
 				}
 	            step = 1;
-	    		number = (n > 1n) ? n : (N - 1n);
+	    		number = (n > 1n) ? BigInt(document.getElementById('config_exp').value) : (N - 1n);
 	    		list = [number];
 	    		long = lb(number);
 	        }
