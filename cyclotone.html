@@ -51,7 +51,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 				localStorage.step = step;
 				localStorage.N = N;
 				localStorage.n = n;
-				localStorage.prefix = prefix + parts.slice(0, parts.length - 1).toString().replaceAll(",", " &times; ") + (parts.length > 1) ? " &times; " : "";
+				localStorage.prefix = prefix + parts.slice(0, parts.length).toString().replaceAll(",", " &times; ") + ((parts.length > 1) ? " &times; " : "");
 				console.log(localStorage.prefix);
 	            status = "Deciding reasonable exponent";
 	            n++;
