@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Cyclotone</title>
+<title>Cyclotone v5</title>
 <meta charset="utf-8">
 <style>
 body,input,button { font-family: 'Roboto', 'Arial', sans-serif }
@@ -16,6 +16,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 </div>
 <script>
 	var stopped = true;
+	localStorage.clear();
 	function lcm(a, b) {
 	    return a * b / gcd(a, b);
 	}
@@ -24,9 +25,9 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 		return `${Math.floor(sec / 60000)}:${secdisp.slice(1, 3)}.${secdisp.slice(3, 6)}`;
 	}
 	if(localStorage.length) {
-		exp_const_fact(BigInt(localStorage.N), Number(localStorage.step), BigInt(localStorage.num), BigInt(localStorage.n));
+		exp_const_fact(BigInt(localStorage.N), Number(localStorage.step), BigInt(localStorage.num), BigInt(localStorage.n), BigInt(localStorage.prefix));
 	}
-	function exp_const_fact(x, step = 0, num = 2n, n = 0n) {
+	function exp_const_fact(x, step = 0, num = 2n, n = 0n, prefix = "") {
 	    var N = x;
 	    var exp = 1n;
 	    var old = 1n;
@@ -51,6 +52,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 				localStorage.step = step;
 				localStorage.N = N;
 				localStorage.n = n;
+				localStorage.prefix = parts.slice(0, parts.length - 1).toString().replaceAll(",", " &times; ") + (parts.length > 1) ? " &times; " : "";
 	            status = "Deciding reasonable exponent";
 	            n++;
 				while(mod_pow(2n, n - 1n, n) != 1n && n > 2n && 2n ** lb(n) != n) {
@@ -112,7 +114,8 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 	        }
 	    })
 	    int2 = setInterval(function() {
-	        document.getElementById("factorization").innerHTML = `<i>N</i> = ${parts.toString().replaceAll(",", " &times; ")}<hr/>Trial ${n} step ${step + 1}. ${status}<hr/><button onclick="stopped = true;">Stop</button>`;
+	        document.getElementById("factorization").innerHTML = `<i>N</i> = ${parts.toString().replaceAll(",", " &times; ")}<hr/>Trial ${n} step ${step + 1}. ${status}<br/>Render lag: ${Math.floor(((new Date) - old) / 1000)} s<hr/><button onclick="stopped = true;">Stop</button>`;
+			old = new Date();
 	    }, 1000)
 	}
 	function unity(b, m) {
