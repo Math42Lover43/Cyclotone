@@ -24,7 +24,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 		return `${Math.floor(sec / 60000)}:${secdisp.slice(1, 3)}.${secdisp.slice(3, 6)}`;
 	}
 	if(localStorage.length) {
-		exp_const_fact(BigInt(localStorage.N), Number(localStorage.step), BigInt(localStorage.num), BigInt(localStorage.n), BigInt(localStorage.prefix));
+		exp_const_fact(BigInt(localStorage.N), Number(localStorage.step), BigInt(localStorage.num), BigInt(localStorage.n), localStorage.prefix);
 	}
 	function exp_const_fact(x, step = 0, num = 2n, n = 0n, prefix = "") {
 	    var N = x;
