@@ -97,7 +97,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 			        N /= evaluation;
 					parts.pop();
 					parts.push(evaluation, N);
-					parts = parts.sort((x, y) => Number(log(x, 2) - log(y, 2)));
+					parts = parts.sort((x, y) => Number(log(x, 2n) - log(y, 2n)));
 					localStorage.prefix = prefix + parts.slice(0, parts.length - 1).concat([""]).toString().replaceAll(",", " &times; ");
 					num %= N;
 			    }
