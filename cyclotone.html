@@ -40,6 +40,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 	    var old = new Date();
 		stopped = false;
 		localStorage.N = N;
+		localStorage.prefix = "";
 	    int1 = setInterval(function() {
 			if(stopped) {
 				clearInterval(int1, int2);
@@ -81,7 +82,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 	                step++;
 	                step %= 6;
 	                if(step == 0 && c == 1n) {
-						clearInterval(int1, int2);
+						stopped = true;
 					}
 	            } else {
 					c **= 2n;
