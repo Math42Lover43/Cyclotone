@@ -95,7 +95,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 					parts.pop();
 					parts.push(evaluation, N);
 					new_factor = evaluation + " &times; ";
-					parts = parts.sort((x, y) => Number(log(x ** parts.length, 2n) - log(y ** parts.length, 2n)));
+					parts = parts.sort((x, y) => Number(log(x ** BigInt(parts.length), 2n) - log(y ** BigInt(parts.length), 2n)));
 					num %= N;
 			    }
 	            if(evaluation == 1n) {
