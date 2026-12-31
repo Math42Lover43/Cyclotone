@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Cyclotone v5</title>
+<title>Cyclotone v6</title>
 <meta charset="utf-8">
 <style>
 body,input,button { font-family: 'Roboto', 'Arial', sans-serif }
@@ -95,7 +95,7 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 					parts.pop();
 					parts.push(evaluation, N);
 					new_factor = evaluation + " &times; ";
-					parts = parts.sort((x, y) => Number(log(x, 2n) - log(y, 2n)));
+					parts = parts.sort((x, y) => Number(log(x ** parts.length, 2n) - log(y ** parts.length, 2n)));
 					num %= N;
 			    }
 	            if(evaluation == 1n) {
