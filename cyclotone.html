@@ -42,11 +42,6 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 		localStorage.N = N;
 		localStorage.prefix = "";
 	    int1 = setInterval(function() {
-			if(stopped) {
-				clearInterval(int1, int2);
-				localStorage.clear();
-				document.getElementById('factorization').innerHTML += '<br/>Factorization stopped by user';
-			}
 	        if(step == 0) {
 				localStorage.num = num;
 				localStorage.step = step;
@@ -117,6 +112,13 @@ Factorize 10<sup><input type="number" id="config_exp" value="353"/></sup> - 1
 	        document.getElementById("factorization").innerHTML = `<i>N</i> = ${localStorage.prefix} ${N}<hr/>Trial ${n} step ${step + 1}. ${status}<br/>Render lag: ${Math.floor(((new Date) - old) / 1000)} s<hr/><button onclick="stopped = true;">Stop</button>`;
 			old = new Date();
 	    }, 1000)
+		int3 = setInterval(function() {
+			if(stopped) {
+				clearInterval(int1, int2);
+				localStorage.clear();
+				document.getElementById('factorization').innerHTML += '<br/>Factorization stopped by user';
+			}
+		})
 	}
 	function unity(b, m) {
 	    var pows = [{"base": b, "exponent": 1n}];
